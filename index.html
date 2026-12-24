@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Elon Musk nói về cách kiếm triệu đô đầu tiên — Tư duy Nguyên lý Gốc</title>
+  <meta name="description" content="Bản dịch tiếng Việt đầy đủ 10 trang (19 phần) kèm sơ đồ minh họa và bản PDF — Elon Musk on How to Make Your First Million (First Principles Thinking).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --surface: #ffffff;
+      --tint: #e9eff6;
+      --tint-soft: #f2f5f9;
+      --ink: #1a1e24;
+      --ink-muted: #525b68;
+      --navy: #1f314a;
+      --border: #d7dde6;
+      --border-strong: #23344d;
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 68px;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1.72;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Native CSS scroll-driven progress bar */
+    #reading-progress {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--navy);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: scroll()) {
+        @keyframes grow-progress {
+          from { transform: scaleX(0); }
+          to { transform: scaleX(1); }
+        }
+        #reading-progress {
+          animation: grow-progress auto linear;
+          animation-timeline: scroll(root block);
+        }
+      }
+    }
+
+    /* Sticky compact mobile header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 250, 247, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      min-block-size: 32px;
+      transition: background 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #162438; }
+
+    /* Collapsible TOC inside header */
+    details.toc-menu {
+      position: relative;
+    }
+    details.toc-menu > summary {
+      list-style: none;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      min-block-size: 32px;
+      display: inline-flex;
+      align-items: center;
+      user-select: none;
+    }
+    details.toc-menu > summary::-webkit-details-marker { display: none; }
+    .toc-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: min(88vw, 320px);
+      max-height: 70vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(26, 30, 36, 0.14);
+      padding: 10px 0;
+      z-index: 60;
+    }
+    .toc-panel a {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      padding: 8px 16px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.4;
+    }
+    .toc-panel a:hover, .toc-panel a:active {
+      background: var(--tint-soft);
+      color: var(--navy);
+    }
+    .toc-num {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      min-width: 22px;
+    }
+
+    /* Main reading column */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    /* Cover header */
+    .cover {
+      border-top: 3px solid var(--ink);
+      padding-top: 22px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .cover-kicker {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(29px, 7.5vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #13171d;
+    }
+    .subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(22px, 5.8vw, 31px);
+      line-height: 1.25;
+      color: var(--navy);
+      margin-top: 8px;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      align-items: center;
+      margin-top: 18px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .meta-bar a {
+      color: var(--navy);
+      font-weight: 600;
+      text-underline-offset: 3px;
+    }
+
+    /* Editorial Sections */
+    article.section {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    article.section:last-of-type {
+      border-bottom: none;
+    }
+    .section-tag {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(22px, 5.5vw, 28px);
+      line-height: 1.24;
+      color: #13171d;
+      margin-bottom: 14px;
+    }
+    p {
+      margin-bottom: 15px;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .dropcap {
+      float: left;
+      font-family: var(--font-serif);
+      font-size: 54px;
+      line-height: 0.85;
+      font-weight: 700;
+      padding-top: 4px;
+      padding-right: 10px;
+      color: #13171d;
+    }
+
+    /* Rule callout */
+    .rule-box {
+      background: var(--tint);
+      border-left: 3.5px solid var(--navy);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 18px;
+      margin: 20px 0 4px;
+    }
+    .rule-label {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .rule-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.52;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    /* Diagrams */
+    .diagram-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 12px 12px;
+      margin: 20px 0;
+    }
+    .diagram-card svg {
+      display: block;
+      width: 100%;
+      max-width: 460px;
+      height: auto;
+      margin: 0 auto;
+    }
+    .diagram-caption {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14px;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* Responsive tables */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 18px 0;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    table.ed-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.48;
+    }
+    table.ed-table th {
+      text-align: left;
+      font-weight: 600;
+      font-size: 12.5px;
+      color: var(--navy);
+      background: var(--tint-soft);
+      padding: 11px 12px;
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+    table.ed-table td {
+      padding: 11px 12px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+    table.ed-table tr:last-child td { border-bottom: none; }
+    table.ed-table td.col-strong {
+      font-weight: 600;
+      color: #13171d;
+      white-space: nowrap;
+    }
+
+    /* Split table (You vs AI) */
+    table.split-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+    table.split-table th {
+      padding: 12px 10px;
+      font-weight: 600;
+      text-align: center;
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+    table.split-table th.col-you {
+      background: var(--tint);
+      color: var(--navy);
+      border-right: 1px solid var(--border-strong);
+    }
+    table.split-table th.col-ai {
+      background: var(--surface);
+      color: var(--ink);
+    }
+    table.split-table td {
+      padding: 11px 10px;
+      text-align: center;
+      border-bottom: 1px dashed #b9c3d1;
+    }
+    table.split-table td.col-you {
+      background: var(--tint-soft);
+      border-right: 1px solid var(--border-strong);
+      font-weight: 500;
+    }
+    table.split-table tr:last-child td { border-bottom: none; }
+
+    /* Numbered lists */
+    ol.ed-list {
+      list-style: none;
+      margin: 16px 0 18px;
+      padding: 0;
+    }
+    ol.ed-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 13px;
+    }
+    ol.ed-list .num {
+      flex: 0 0 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--tint);
+      color: var(--navy);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 3px;
+    }
+    ol.ed-list .item-body { flex: 1; }
+
+    /* Prompt box + Copy button */
+    .prompt-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 16px 16px 18px;
+      margin: 18px 0;
+    }
+    .prompt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .prompt-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .copy-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .copy-btn {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      min-inline-size: 32px;
+      min-block-size: 32px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--tint);
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .copy-btn:active { background: #d2dceb; }
+    .copy-tip {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: #1b6b3a;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .copy-btn[data-copied] + .copy-tip { opacity: 1; }
+    .copy-btn[data-failed] + .copy-tip { opacity: 1; color: #a82424; }
+    .prompt-text {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.66;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* Footer & sources */
+    .sources-box {
+      background: #efede8;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-top: 26px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+    footer.doc-footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    footer.doc-footer a {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    @media (min-width: 720px) {
+      main { padding: 40px 24px 80px; }
+      body { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">Elon Musk · Triệu đô đầu tiên</a>
+      <div class="topbar-actions">
+        <details class="toc-menu" id="toc-menu">
+          <summary>Mục lục ▾</summary>
+          <nav class="toc-panel" aria-label="Mục lục tài liệu">
+            <a href="#intro"><span class="toc-num">00</span>Mở đầu: Tư duy Nguyên lý Gốc</a>
+            <a href="#s01"><span class="toc-num">01</span>Diệt nỗi sợ trước tiên</a>
+            <a href="#s02"><span class="toc-num">02</span>Một triệu đô chỉ là bài toán</a>
+            <a href="#s03"><span class="toc-num">03</span>Chọn đúng một con đường</a>
+            <a href="#s04"><span class="toc-num">04</span>Bắt đầu từ những gì bạn đang có</a>
+            <a href="#s05"><span class="toc-num">05</span>Một chiếc laptop giờ bằng cả đội ngũ</a>
+            <a href="#s06"><span class="toc-num">06</span>Thu tiền càng sớm càng tốt</a>
+            <a href="#s07"><span class="toc-num">07</span>Nấc thang triệu đô</a>
+            <a href="#s08"><span class="toc-num">08</span>$1.000 đầu tiên của bạn</a>
+            <a href="#s09"><span class="toc-num">09</span>Để khách hàng bán hàng thay bạn</a>
+            <a href="#s10"><span class="toc-num">10</span>Bán trước khi làm (Pre-sell)</a>
+            <a href="#s11"><span class="toc-num">11</span>Hành động với tốc độ khẩn trương</a>
+            <a href="#s12"><span class="toc-num">12</span>Đi theo thứ khách hàng thực sự dùng</a>
+            <a href="#s13"><span class="toc-num">13</span>Tái đầu tư, đừng vội rút tiền tiêu</a>
+            <a href="#s14"><span class="toc-num">14</span>Năm ông suýt mất trắng mọi thứ</a>
+            <a href="#s15"><span class="toc-num">15</span>Đừng bắt chước phần liều lĩnh</a>
+            <a href="#s16"><span class="toc-num">16</span>Các cột mốc tới $1 triệu</a>
+            <a href="#s17"><span class="toc-num">17</span>Dán câu lệnh này vào Grok</a>
+            <a href="#s18"><span class="toc-num">18</span>7 ngày đầu tiên của bạn</a>
+            <a href="#s19"><span class="toc-num">19</span>Điều cuối cùng</a>
+          </nav>
+        </details>
+        <a class="btn-pill btn-primary" href="./Elon-Musk-Kiem-Trieu-Do-Dau-Tien-VI.pdf" target="_blank" rel="noopener">Mở PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="cover">
+      <div class="cover-kicker">Bản dịch tiếng Việt đầy đủ · 10 trang · 19 phần</div>
+      <h1>Elon Musk nói về cách kiếm triệu đô đầu tiên</h1>
+      <div class="subtitle">Tư duy Nguyên lý Gốc (First Principles Thinking)</div>
+      <div class="meta-bar">
+        <span>Biên soạn gốc: @0xCodard</span>
+        <span>·</span>
+        <a href="./Elon-Musk-Kiem-Trieu-Do-Dau-Tien-VI.pdf" target="_blank" rel="noopener">Tải / xem bản PDF dàn trang gốc (10 trang)</a>
+      </div>
+    </div>
+
+    <!-- INTRO -->
+    <article class="section" id="intro">
+      <p><span class="dropcap">Ở</span> tuổi 12, Elon Musk viết một trò chơi điện tử tên là Blastar và bán cho một tạp chí với giá khoảng $500. Năm 17 tuổi, ông sang Canada và tự thử xem mình có thể sống với $1 mỗi ngày không. Năm 27 tuổi, ông bán công ty đầu tiên của mình và thu về $22 triệu.</p>
+      <p>Ông không bắt đầu từ sự giàu có. Ông bắt đầu bằng những phép thử nhỏ, ít tốn kém và một thói quen: tìm ra điều gì thực sự đúng trước khi để nỗi sợ ra quyết định. Thói quen đó là tư duy nguyên lý gốc (First Principles Thinking): bẻ nhỏ một mục tiêu đáng sợ thành những sự thật nhỏ, rõ ràng, rồi hành động dựa trên sự thật đó.</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 320 72" role="img" aria-label="Mốc thời gian từ 12 tuổi đến 27 tuổi">
+          <line x1="36" y1="36" x2="284" y2="36" stroke="#23344d" stroke-width="1.6"/>
+          <text x="36" y="18" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" fill="#1c2026">12 tuổi</text>
+          <circle cx="36" cy="36" r="6" fill="#ffffff" stroke="#23344d" stroke-width="1.8"/>
+          <text x="36" y="59" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9.5" fill="#4d5562">Game $500</text>
+          <text x="118" y="18" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" fill="#1c2026">17 tuổi</text>
+          <circle cx="118" cy="36" r="6" fill="#ffffff" stroke="#23344d" stroke-width="1.8"/>
+          <text x="118" y="59" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9.5" fill="#4d5562">$1 mỗi ngày</text>
+          <text x="200" y="18" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" fill="#1c2026">1995</text>
+          <circle cx="200" cy="36" r="6" fill="#ffffff" stroke="#23344d" stroke-width="1.8"/>
+          <text x="200" y="59" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9.5" fill="#4d5562">Mở Zip2</text>
+          <text x="284" y="18" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" font-weight="600" fill="#1c2026">27 tuổi</text>
+          <circle cx="284" cy="36" r="7.5" fill="#23344d"/>
+          <text x="284" y="59" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="9.5" fill="#1f314a">$22 triệu</text>
+        </svg>
+        <div class="diagram-caption">Triệu đô đầu tiên đến từ những bước nhỏ, ít tốn kém</div>
+      </div>
+
+      <p>Cẩm nang này tách con đường của ông thành từng bước bạn có thể áp dụng ngay hôm nay, với AI gánh phần lớn công việc nặng nhọc. Mỗi phần đều kết thúc bằng một quy tắc bạn có thể dùng ngay trong tuần này.</p>
+    </article>
+
+    <!-- SECTION 01 -->
+    <article class="section" id="s01">
+      <div class="section-tag">PHẦN 01</div>
+      <h2>Diệt nỗi sợ trước tiên</h2>
+      <p>Năm 17 tuổi, Musk tự đặt ngân sách ăn uống $30 cho cả một tháng. Ông sống chủ yếu bằng xúc xích và cam. Ông nói với nhà vật lý thiên văn Neil deGrasse Tyson rằng mình làm vậy để xem thực sự cần bao nhiêu tiền để sống sót.</p>
+      <p>Lập luận của ông rất đơn giản. Nếu ông có thể sống với một đô-la mỗi ngày, thì “khá dễ để kiếm được $30 mỗi tháng”. Kịch bản tệ nhất vẫn có thể sống sót được, nên ông không còn sợ nó nữa.</p>
+      <p>Hầu hết mọi người không bao giờ bắt đầu vì thấy rủi ro phía trước như vô tận. Musk thì đo lường rủi ro của mình. Một khi nỗi sợ đã có con số cụ thể, bạn có thể lên kế hoạch xoay xở với nó. Hãy làm điều tương tự trước khi bắt đầu.</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 320 96" role="img" aria-label="So sánh kịch bản tệ nhất và kịch bản tốt nhất">
+          <text x="76" y="14" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9.8" fill="#4d5562">kịch bản tệ nhất</text>
+          <rect x="6" y="22" width="140" height="64" rx="6" fill="#f1f3f6" stroke="#4e5968" stroke-width="1.3" stroke-dasharray="4,3"/>
+          <text x="76" y="50" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10" fill="#1c2026">Vài tháng thời gian</text>
+          <text x="76" y="67" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9.6" fill="#4d5562">và ít tiền công cụ AI</text>
+          <text x="240" y="14" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9.8" fill="#1f314a">kịch bản tốt nhất</text>
+          <rect x="166" y="22" width="148" height="64" rx="6" fill="#dce3ee" stroke="#23344d" stroke-width="1.6"/>
+          <text x="240" y="50" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="10" fill="#16253b">Một doanh nghiệp</text>
+          <text x="240" y="67" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9.6" fill="#23344d">trả tiền cho bạn nhiều năm</text>
+        </svg>
+        <div class="diagram-caption">Biết rõ kịch bản tệ nhất, nỗi sợ sẽ thu nhỏ lại</div>
+      </div>
+
+      <div class="rule-box">
+        <div class="rule-label">QUY TẮC</div>
+        <p class="rule-text">Hãy viết kịch bản tệ nhất của bạn ra bằng con số. Nó gần như luôn nhỏ hơn nỗi sợ trong đầu bạn.</p>
+      </div>
+    </article>
+
+    <!-- SECTION 02 -->
+    <article class="section" id="s02">
+      <div class="section-tag">PHẦN 02</div>
+      <h2>Một triệu đô chỉ là bài toán</h2>
+      <p>Tư duy nguyên lý gốc nghĩa là tách một mục tiêu lớn thành các thành phần cấu tạo nên nó. “Kiếm một triệu đô” nghe như bất khả thi. Tách nhỏ ra, nó chỉ là đơn giá nhân với số lượng người mua.</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 320 150" role="img" aria-label="Bốn con đường để chạm mốc 1 triệu đô">
+          <rect x="4" y="4" width="118" height="28" rx="5" fill="#f2f4f7" stroke="#4e5968" stroke-width="1.1"/>
+          <text x="63" y="22" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.2" fill="#1c2026">10.000 khách hàng</text>
+          <text x="135" y="22" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#4e5968">×</text>
+          <rect x="148" y="4" width="108" height="28" rx="5" fill="#ffffff" stroke="#4e5968" stroke-width="1.1"/>
+          <text x="202" y="22" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.2" fill="#1c2026">$100</text>
+          <text x="268" y="22" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#4e5968">=</text>
+          <text x="296" y="22" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="10.2" fill="#1c2026">$1M</text>
+
+          <rect x="4" y="42" width="118" height="28" rx="5" fill="#f2f4f7" stroke="#4e5968" stroke-width="1.1"/>
+          <text x="63" y="60" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.2" fill="#1c2026">1.000 khách hàng</text>
+          <text x="135" y="60" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#4e5968">×</text>
+          <rect x="148" y="42" width="108" height="28" rx="5" fill="#ffffff" stroke="#4e5968" stroke-width="1.1"/>
+          <text x="202" y="60" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.2" fill="#1c2026">$1.000</text>
+          <text x="268" y="60" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#4e5968">=</text>
+          <text x="296" y="60" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="10.2" fill="#1c2026">$1M</text>
+
+          <rect x="4" y="80" width="118" height="28" rx="5" fill="#f2f4f7" stroke="#4e5968" stroke-width="1.1"/>
+          <text x="63" y="98" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.2" fill="#1c2026">100 khách hàng</text>
+          <text x="135" y="98" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#4e5968">×</text>
+          <rect x="148" y="80" width="108" height="28" rx="5" fill="#ffffff" stroke="#4e5968" stroke-width="1.1"/>
+          <text x="202" y="98" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.2" fill="#1c2026">$10.000</text>
+          <text x="268" y="98" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#4e5968">=</text>
+          <text x="296" y="98" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="10.2" fill="#1c2026">$1M</text>
+
+          <rect x="4" y="118" width="118" height="28" rx="5" fill="#dce3ee" stroke="#23344d" stroke-width="1.5"/>
+          <text x="63" y="136" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="9.2" fill="#18273d">84 khách hàng</text>
+          <text x="135" y="136" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#23344d">×</text>
+          <rect x="148" y="118" width="108" height="28" rx="5" fill="#dce3ee" stroke="#23344d" stroke-width="1.5"/>
+          <text x="202" y="136" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="9.2" fill="#18273d">$1.000 / tháng</text>
+          <text x="268" y="136" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#23344d">=</text>
+          <text x="296" y="136" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="10.2" fill="#1f314a">$1M</text>
+        </svg>
+        <div class="diagram-caption">Bốn con đường để chạm mốc 1 triệu đô</div>
+      </div>
+
+      <p>Một nghìn người, mỗi người trả bạn $1.000 nghe giống việc cần nỗ lực, không phải phép màu. Điểm mấu chốt nằm ở đó. Một khi mục tiêu đã trở thành một con số khách hàng cụ thể, bạn có thể bắt đầu đi tìm họ.</p>
+      <p>Musk tư duy theo cách này suốt cả sự nghiệp. Ông không hỏi “mình có đóng được tên lửa không?”. Ông hỏi từng linh kiện tốn bao nhiêu tiền. Hãy đặt câu hỏi tương tự cho triệu đô của bạn: mức giá nào, và bao nhiêu người? Hãy chọn những con số mà khi nói thành tiếng, chính bạn cũng không bật cười.</p>
+    </article>
+
+    <!-- SECTION 03 -->
+    <article class="section" id="s03">
+      <div class="section-tag">PHẦN 03</div>
+      <h2>Chọn đúng một con đường</h2>
+      <p>Mỗi con đường hợp với một kiểu người khác nhau. Hãy chọn con đường khớp với thế mạnh bạn đang có hôm nay:</p>
+
+      <div class="table-wrap">
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th>Con đường</th>
+              <th>Hợp nhất với</th>
+              <th>Phần khó nhất</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-strong">10.000 × $100</td>
+              <td>người giỏi xây dựng tệp khán giả</td>
+              <td>thu hút sự chú ý</td>
+            </tr>
+            <tr>
+              <td class="col-strong">1.000 × $1.000</td>
+              <td>người có khả năng bán hàng</td>
+              <td>tìm người mua mỗi tuần</td>
+            </tr>
+            <tr>
+              <td class="col-strong">100 × $10.000</td>
+              <td>người am hiểu sâu một ngành</td>
+              <td>đàm phán kéo dài</td>
+            </tr>
+            <tr>
+              <td class="col-strong">84 × $1.000/tháng</td>
+              <td>người mới bắt đầu</td>
+              <td>giữ chân khách hàng hài lòng</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Hầu hết người mới nên bắt đầu từ con đường cuối cùng: dịch vụ AI thu phí theo tháng (retainer). Mỗi khách hàng mới cộng dồn vào nhóm khách cũ, giúp thu nhập của bạn tăng chồng lên nhau qua từng tháng.</p>
+      <p>Lý do rất rõ ràng. Một khách hàng theo tháng sẽ trả tiền tiếp cho bạn vào tháng sau mà bạn không phải bán lại từ đầu. Mười hai khách với mức $1.000/tháng đã là $144.000 một năm. Cứ thêm một khách mỗi tháng, giữ tốt nhóm khách đang có, tổng doanh thu sẽ liên tục leo lên. Sản phẩm lớn và các dự án quy mô có thể để sau, khi bạn đã biết rõ khách hàng thực sự muốn gì.</p>
+
+      <div class="rule-box">
+        <div class="rule-label">QUY TẮC</div>
+        <p class="rule-text">Chọn đúng một con đường. Đuổi theo cả bốn ngay từ đầu sẽ khiến bạn chẳng đi tới đâu cả.</p>
+      </div>
+    </article>
+
+    <!-- SECTION 04 -->
+    <article class="section" id="s04">
+      <div class="section-tag">PHẦN 04</div>
+      <h2>Bắt đầu từ những gì bạn đang có</h2>
+      <p>Năm 1995, Musk cùng em trai Kimbal khởi nghiệp Zip2 với $28.000 vay từ cha. Để tiết kiệm tiền, họ ngủ luôn tại văn phòng và đi tắm nhờ ở khu thể thao YMCA.</p>
+      <p>“Chúng tôi chỉ có đúng một chiếc máy tính,” Musk kể lại sau này. Ban ngày máy dùng để chạy trang web, nên ban đêm ông ngồi viết code, suốt bảy ngày một tuần.</p>
+      <p>Họ không chờ một điều kiện hoàn hảo. Họ dùng những gì đang có và chỉ chi cho những gì bắt buộc phải chi. Họ cũng biết tận dụng tối đa thứ mình có: tác giả Walter Isaacson kể rằng họ đặt một chiếc máy tính nhỏ bên trong một khung tủ máy chủ thật lớn, để khách ghé thăm tưởng họ có cả một hệ thống máy chủ khổng lồ.</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 320 116" role="img" aria-label="So sánh 1995 và 2026">
+          <defs>
+            <marker id="arrDown" markerWidth="7" markerHeight="7" refX="3.5" refY="5.5" orient="auto">
+              <path d="M1,1 L3.5,6 L6,1 Z" fill="#23344d"/>
+            </marker>
+          </defs>
+          <rect x="4" y="4" width="146" height="44" rx="6" fill="#ffffff" stroke="#4e5968" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="77" y="22" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="9.2" fill="#1c2026">1995: một máy tính</text>
+          <text x="77" y="38" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9" fill="#4d5562">ngày chạy web, đêm viết code</text>
+          <line x1="77" y1="48" x2="77" y2="73" stroke="#23344d" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arrDown)"/>
+          <rect x="4" y="77" width="146" height="32" rx="6" fill="#f1f3f6" stroke="#4e5968" stroke-width="1.2"/>
+          <text x="77" y="97" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" fill="#1c2026">$22 triệu ở tuổi 27</text>
+
+          <rect x="166" y="4" width="150" height="44" rx="6" fill="#ffffff" stroke="#23344d" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="241" y="22" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="9.2" fill="#1c2026">2026: một chiếc laptop</text>
+          <text x="241" y="38" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9" fill="#4d5562">AI làm việc cả ngày lẫn đêm</text>
+          <line x1="241" y1="48" x2="241" y2="73" stroke="#23344d" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arrDown)"/>
+          <rect x="166" y="77" width="150" height="32" rx="6" fill="#dce3ee" stroke="#23344d" stroke-width="1.6"/>
+          <text x="241" y="97" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="9.5" fill="#18273d">Triệu đô đầu tiên của bạn</text>
+        </svg>
+        <div class="diagram-caption">Cùng một tư duy, công cụ mạnh hơn nhiều</div>
+      </div>
+
+      <p>Bộ công cụ bạn cần hôm nay còn rẻ hơn cả tấm nệm ngủ văn phòng của Musk ngày xưa. Một gói chat AI, một công cụ tạo trang web miễn phí và một tài khoản email là đủ để bắt đầu một doanh nghiệp dịch vụ thực thụ. Hãy bắt đầu với từng đó. Chỉ nâng cấp khi đã có khách hàng trả tiền cho nó.</p>
+    </article>
+
+    <!-- SECTION 05 -->
+    <article class="section" id="s05">
+      <div class="section-tag">PHẦN 05</div>
+      <h2>Một chiếc laptop giờ bằng cả một đội ngũ</h2>
+      <p>Năm 1995, Musk cần máy tính, văn phòng và đội ngũ bán hàng. Ngày nay, một chiếc laptop kèm các công cụ AI đã làm được phần lớn công việc của cả một đội nhỏ hồi đó. Việc của bạn là làm phần mà AI chưa làm tốt.</p>
+
+      <div class="table-wrap">
+        <table class="split-table">
+          <thead>
+            <tr>
+              <th class="col-you">Bạn làm việc này</th>
+              <th class="col-ai">AI làm việc này</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-you">chọn khách hàng</td>
+              <td class="col-ai">tìm hiểu khách tiềm năng</td>
+            </tr>
+            <tr>
+              <td class="col-you">ra quyết định cuối cùng</td>
+              <td class="col-ai">viết bản nháp đầu tiên</td>
+            </tr>
+            <tr>
+              <td class="col-you">xử lý khách không hài lòng</td>
+              <td class="col-ai">trả lời câu hỏi thường gặp</td>
+            </tr>
+            <tr>
+              <td class="col-you">bán kết quả đầu ra</td>
+              <td class="col-ai">dựng ứng dụng đơn giản</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Đó là lý do triệu đô đầu tiên của bạn có thể bắt đầu với gần như không đồng vốn. Khoản tốn kém nhất trước đây là con người. Giờ đây, phần lớn chi phí đó chỉ là gói đăng ký AI hàng tháng.</p>
+      <p>AI sẽ không làm hoàn hảo. Nó vẫn mắc lỗi, nên bạn phải kiểm tra mọi thứ trước khi gửi cho khách hàng. Nhưng kiểm tra chỉ tốn vài phút, còn tự làm toàn bộ tốn nhiều ngày. Phần chênh lệch đó chính là nơi tạo ra lợi nhuận của bạn.</p>
+
+      <div class="rule-box">
+        <div class="rule-label">QUY TẮC</div>
+        <p class="rule-text">Chỉ chi tiền sau khi khách hàng đã trả tiền cho bạn. Trước lúc đó, hãy dùng các công cụ AI miễn phí và giá rẻ.</p>
+      </div>
+    </article>
+
+    <!-- SECTION 06 -->
+    <article class="section" id="s06">
+      <div class="section-tag">PHẦN 06</div>
+      <h2>Thu tiền càng sớm càng tốt</h2>
+      <p>Khi học ở Đại học Pennsylvania, Musk và bạn cùng phòng Adeo Ressi thuê một căn nhà lớn 10 phòng ngủ. Sau đó, theo lời Musk, họ “biến căn nhà thành hộp đêm và thu vé vào cửa $5”. Những bữa tiệc đó đã trả hết tiền thuê nhà.</p>
+      <p>Bài học ở đây không nằm ở việc tổ chức tiệc. Sinh viên vốn đã muốn có chỗ tụ tập. Musk có sẵn không gian, nên ông đặt một mức giá nhỏ để số đông sẵn sàng trả. Ressi sau này kể rằng Musk thậm chí chẳng mặn mà gì với tiệc tùng. Với ông, đó thuần túy là kinh doanh.</p>
+      <p>Bạn có thể làm điều tương tự ngay trong tuần này với một đề nghị dịch vụ (offer) AI nhỏ, đơn giản:</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 320 96" role="img" aria-label="Mức giá nhỏ nhân với đủ số người mua">
+          <rect x="4" y="4" width="98" height="38" rx="5" fill="#f1f3f6" stroke="#4e5968" stroke-width="1.1"/>
+          <text x="53" y="20" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="9.2" fill="#1c2026">Vé $5</text>
+          <text x="53" y="34" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="8.8" fill="#4d5562">mỗi sinh viên</text>
+          <text x="113" y="27" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#4e5968">×</text>
+          <rect x="124" y="4" width="90" height="38" rx="5" fill="#ffffff" stroke="#4e5968" stroke-width="1.1"/>
+          <text x="169" y="27" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9" fill="#1c2026">đám đông lớn</text>
+          <text x="224" y="27" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#4e5968">=</text>
+          <rect x="234" y="4" width="82" height="38" rx="5" fill="#dce3ee" stroke="#23344d" stroke-width="1.3"/>
+          <text x="275" y="21" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="8.6" fill="#18273d">Trả đủ tiền</text>
+          <text x="275" y="34" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="8.6" fill="#18273d">thuê nhà</text>
+
+          <rect x="4" y="52" width="98" height="38" rx="5" fill="#f1f3f6" stroke="#4e5968" stroke-width="1.1"/>
+          <text x="53" y="68" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="9.2" fill="#1c2026">Thiết lập $200</text>
+          <text x="53" y="82" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="8.8" fill="#4d5562">mỗi khách</text>
+          <text x="113" y="75" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#4e5968">×</text>
+          <rect x="124" y="52" width="90" height="38" rx="5" fill="#ffffff" stroke="#4e5968" stroke-width="1.1"/>
+          <text x="169" y="75" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9" fill="#1c2026">5 khách hàng</text>
+          <text x="224" y="75" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#4e5968">=</text>
+          <rect x="234" y="52" width="82" height="38" rx="5" fill="#dce3ee" stroke="#23344d" stroke-width="1.5"/>
+          <text x="275" y="75" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="10.5" fill="#18273d">$1.000</text>
+        </svg>
+        <div class="diagram-caption">Mức giá nhỏ nhân với đủ số người mua</div>
+      </div>
+
+      <p>Mức giá khởi điểm thấp giúp bạn có khách hàng thật rất nhanh, và mỗi khách hàng sẽ dạy cho bạn biết họ sẵn sàng trả nhiều hơn cho điều gì. Ví dụ: gói thiết lập chatbot $200 cho một cửa hàng địa phương, gói tạo bộ ảnh sản phẩm bằng AI $150, hoặc gói $300/tháng viết bài mạng xã hội.</p>
+    </article>
+
+    <!-- SECTION 07 -->
+    <article class="section" id="s07">
+      <div class="section-tag">PHẦN 07</div>
+      <h2>Nấc thang triệu đô</h2>
+      <p>Không ai nhảy vọt một phát lên một triệu đô. Bạn leo qua bốn nấc thang, và mỗi nấc đòi hỏi ở bạn một năng lực khác nhau:</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 320 156" role="img" aria-label="Bốn nấc thang triệu đô">
+          <rect x="126" y="4" width="190" height="34" rx="5" fill="#dce3ee" stroke="#23344d" stroke-width="1.5"/>
+          <text x="138" y="19" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="9.8" fill="#18273d">$1.000.000</text>
+          <text x="138" y="32" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9" fill="#23344d">nhiều khách hơn, giá cao hơn</text>
+
+          <rect x="86" y="42" width="190" height="34" rx="5" fill="#f1f3f6" stroke="#4e5968" stroke-width="1.15"/>
+          <text x="98" y="57" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="9.8" fill="#1c2026">$100.000</text>
+          <text x="98" y="70" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9" fill="#4d5562">một hệ thống tự vận hành</text>
+
+          <rect x="46" y="80" width="190" height="34" rx="5" fill="#f4f6f9" stroke="#4e5968" stroke-width="1.15"/>
+          <text x="58" y="95" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="9.8" fill="#1c2026">$10.000</text>
+          <text x="58" y="108" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9" fill="#4d5562">một offer lặp lại được</text>
+
+          <rect x="6" y="118" width="190" height="34" rx="5" fill="#ffffff" stroke="#4e5968" stroke-width="1.15"/>
+          <text x="18" y="133" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="9.8" fill="#1c2026">$1.000</text>
+          <text x="18" y="146" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9" fill="#4d5562">có người trả tiền cho bạn</text>
+        </svg>
+        <div class="diagram-caption">Mỗi nấc thang gấp mười lần nấc trước</div>
+      </div>
+
+      <p>Nấc đầu tiên là quan trọng nhất. $1.000 đầu tiên chứng minh rằng có một người lạ sẵn sàng móc hầu bao cho thứ bạn làm. Mọi thứ sau đó chỉ là làm lại điều đó, rồi làm nó tốt hơn.</p>
+      <p>Hầu hết mọi người không bao giờ bước lên nấc đầu tiên, vì họ cứ mãi lên kế hoạch thay vì mở lời mời ai đó trả tiền.</p>
+      <p>Mỗi nấc thang chứng minh một điều mới. Ở $1.000, bạn chứng minh offer có giá trị. Ở $10.000, bạn chứng minh nó lặp lại được với nhiều khách khác nhau. Ở $100.000, nó vận hành được mà bạn không phải tự tay làm mọi việc. Ở $1 triệu, nó có thể nhân rộng quy mô.</p>
+
+      <div class="rule-box">
+        <div class="rule-label">QUY TẮC</div>
+        <p class="rule-text">Leo từng nấc một. Mỗi nấc thang sẽ trả chi phí cho nấc tiếp theo.</p>
+      </div>
+    </article>
+
+    <!-- SECTION 08 -->
+    <article class="section" id="s08">
+      <div class="section-tag">PHẦN 08</div>
+      <h2>$1.000 đầu tiên của bạn</h2>
+      <p>Đây là con đường nhanh nhất để chạm nấc đầu tiên. Với đa số người thực sự bắt tay vào làm, quá trình này mất khoảng một tháng:</p>
+
+      <ol class="ed-list">
+        <li><span class="num">1</span><span class="item-body"><strong>Chọn một kỹ năng</strong> bạn đã có sẵn, và một nhóm doanh nghiệp đang cần nó.</span></li>
+        <li><span class="num">2</span><span class="item-body"><strong>Dùng AI đóng gói thành một offer</strong> với một kết quả rõ ràng và một mức giá cụ thể, chẳng hạn $200 hoặc $500.</span></li>
+        <li><span class="num">3</span><span class="item-body"><strong>Dựng nhanh một bản mẫu (demo)</strong> bằng AI để khách hàng thấy được kết quả trước khi trả tiền.</span></li>
+        <li><span class="num">4</span><span class="item-body"><strong>Lập danh sách 50 doanh nghiệp</strong> phù hợp, kèm tên người liên hệ và cách tiếp cận từng nơi.</span></li>
+        <li><span class="num">5</span><span class="item-body"><strong>Gửi bản mẫu cho cả 50 nơi đó</strong>, và hỏi thẳng xem họ có muốn sử dụng không.</span></li>
+        <li><span class="num">6</span><span class="item-body"><strong>Bàn giao thật nhanh</strong>, sau đó xin mỗi khách hàng hài lòng một lời nhận xét và một lượt giới thiệu khách mới.</span></li>
+      </ol>
+
+      <p>Hầu hết mọi người dừng lại ở bước năm. Gửi tin nhắn chào bán tạo cảm giác đáng sợ, và vài người đầu tiên sẽ từ chối. Cứ tiếp tục. Trong 50 doanh nghiệp, chỉ cần một vài nơi gật đầu là đã khởi đầu rất tốt. Mỗi lời từ chối đều chỉ cho bạn một thứ cần sửa: mức giá, lời hứa kết quả, hoặc đúng đối tượng bạn đang hỏi.</p>
+
+      <div class="rule-box">
+        <div class="rule-label">QUY TẮC</div>
+        <p class="rule-text">$1.000 đầu tiên là để lấy bằng chứng, không phải lợi nhuận. Hãy đi lấy bằng chứng đó.</p>
+      </div>
+    </article>
+
+    <!-- SECTION 09 -->
+    <article class="section" id="s09">
+      <div class="section-tag">PHẦN 09</div>
+      <h2>Để khách hàng bán hàng thay bạn</h2>
+      <p>Khi Musk ra mắt X.com năm 1999 — công ty sau này trở thành PayPal — họ trả tiền để người dùng truyền miệng giúp mình. Thành viên mới nhận thẻ tiền mặt $20, cộng thêm $10 cho mỗi người bạn họ giới thiệu đăng ký.</p>
+      <p>Cách này tốn kém, nhưng hiệu quả: mỗi khách hàng hài lòng lại kéo thêm khách hàng kế tiếp.</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 320 156" role="img" aria-label="Sơ đồ nhân bản khách hàng qua giới thiệu">
+          <line x1="34" y1="68" x2="112" y2="38" stroke="#5a6575" stroke-width="1.1"/>
+          <line x1="34" y1="68" x2="112" y2="98" stroke="#5a6575" stroke-width="1.1"/>
+          <line x1="112" y1="38" x2="196" y2="23" stroke="#5a6575" stroke-width="1"/>
+          <line x1="112" y1="38" x2="196" y2="53" stroke="#5a6575" stroke-width="1"/>
+          <line x1="112" y1="98" x2="196" y2="83" stroke="#5a6575" stroke-width="1"/>
+          <line x1="112" y1="98" x2="196" y2="113" stroke="#5a6575" stroke-width="1"/>
+          <line x1="196" y1="23" x2="282" y2="15" stroke="#5a6575" stroke-width="0.9"/>
+          <line x1="196" y1="23" x2="282" y2="30" stroke="#5a6575" stroke-width="0.9"/>
+          <line x1="196" y1="53" x2="282" y2="45" stroke="#5a6575" stroke-width="0.9"/>
+          <line x1="196" y1="53" x2="282" y2="60" stroke="#5a6575" stroke-width="0.9"/>
+          <line x1="196" y1="83" x2="282" y2="75" stroke="#5a6575" stroke-width="0.9"/>
+          <line x1="196" y1="83" x2="282" y2="90" stroke="#5a6575" stroke-width="0.9"/>
+          <line x1="196" y1="113" x2="282" y2="105" stroke="#5a6575" stroke-width="0.9"/>
+          <line x1="196" y1="113" x2="282" y2="120" stroke="#5a6575" stroke-width="0.9"/>
+          <circle cx="34" cy="68" r="11.5" fill="#dce3ee" stroke="#23344d" stroke-width="1.5"/>
+          <circle cx="112" cy="38" r="10.5" fill="#e6ebf2" stroke="#23344d" stroke-width="1.3"/>
+          <circle cx="112" cy="98" r="10.5" fill="#e6ebf2" stroke="#23344d" stroke-width="1.3"/>
+          <circle cx="196" cy="23" r="9.5" fill="#eef1f6" stroke="#23344d" stroke-width="1.2"/>
+          <circle cx="196" cy="53" r="9.5" fill="#eef1f6" stroke="#23344d" stroke-width="1.2"/>
+          <circle cx="196" cy="83" r="9.5" fill="#eef1f6" stroke="#23344d" stroke-width="1.2"/>
+          <circle cx="196" cy="113" r="9.5" fill="#eef1f6" stroke="#23344d" stroke-width="1.2"/>
+          <circle cx="282" cy="15" r="5.5" fill="#ffffff" stroke="#23344d" stroke-width="1.1"/>
+          <circle cx="282" cy="30" r="5.5" fill="#ffffff" stroke="#23344d" stroke-width="1.1"/>
+          <circle cx="282" cy="45" r="5.5" fill="#ffffff" stroke="#23344d" stroke-width="1.1"/>
+          <circle cx="282" cy="60" r="5.5" fill="#ffffff" stroke="#23344d" stroke-width="1.1"/>
+          <circle cx="282" cy="75" r="5.5" fill="#ffffff" stroke="#23344d" stroke-width="1.1"/>
+          <circle cx="282" cy="90" r="5.5" fill="#ffffff" stroke="#23344d" stroke-width="1.1"/>
+          <circle cx="282" cy="105" r="5.5" fill="#ffffff" stroke="#23344d" stroke-width="1.1"/>
+          <circle cx="282" cy="120" r="5.5" fill="#ffffff" stroke="#23344d" stroke-width="1.1"/>
+          <text x="34" y="146" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.8" fill="#4d5562">1 khách</text>
+          <text x="112" y="146" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.8" fill="#4d5562">2 khách</text>
+          <text x="196" y="146" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.8" fill="#4d5562">4 khách</text>
+          <text x="282" y="146" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.8" fill="#4d5562">8 khách</text>
+        </svg>
+        <div class="diagram-caption">Ví dụ: mỗi khách hàng giới thiệu thêm một người</div>
+      </div>
+
+      <p>Bạn có thể làm một phiên bản thu nhỏ. Tặng khách một tháng miễn phí hoặc một khoản thưởng tiền mặt cho mỗi khách mới họ giới thiệu. Khách đến qua lời giới thiệu thường tin bạn nhanh hơn nhiều, vì người quen của họ đã tin bạn rồi. Hãy đề nghị vào đúng thời điểm: ngay sau khi bạn vừa mang lại một kết quả khiến khách hài lòng. Đó là lúc người ta sẵn lòng giới thiệu bạn nhất.</p>
+
+      <div class="rule-box">
+        <div class="rule-label">QUY TẮC</div>
+        <p class="rule-text">Hãy khiến việc giới thiệu bạn bè trở nên xứng đáng với thời gian của khách hàng hài lòng.</p>
+      </div>
+    </article>
+
+    <!-- SECTION 10 -->
+    <article class="section" id="s10">
+      <div class="section-tag">PHẦN 10</div>
+      <h2>Bán trước khi làm (Pre-sell)</h2>
+      <p>Tháng 3 năm 2016, Musk giới thiệu Tesla Model 3 ra toàn thế giới. Chiếc xe phải hơn một năm sau mới giao hàng, nhưng người mua đã có thể đặt chỗ trước bằng khoản cọc $1.000 có hoàn lại.</p>
+      <p>Ngay trong tuần đầu tiên, Tesla nhận hơn 325.000 đơn đặt trước. Công ty nhấn mạnh rằng họ không chạy quảng cáo hay trả tiền thuê người đại diện.</p>
+      <p>Musk chứng minh nhu cầu trước, rồi mới sản xuất. Hầu hết người mới làm ngược lại: họ cặm cụi xây dựng nhiều tháng trời, rồi mới phát hiện không ai cần nó.</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 320 112" role="img" aria-label="So sánh làm trước bán sau với bán trước làm sau">
+          <defs>
+            <marker id="arrRight" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+              <path d="M1,1 L6,3.5 L1,6 Z" fill="#23344d"/>
+            </marker>
+          </defs>
+          <text x="6" y="13" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9.5" fill="#5b6472">đa số mọi người</text>
+          <rect x="4" y="20" width="88" height="28" rx="5" fill="#ffffff" stroke="#5b6472" stroke-width="1.15" stroke-dasharray="4,3"/>
+          <text x="48" y="38" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.6" fill="#4d5562">Làm trước</text>
+          <line x1="92" y1="34" x2="112" y2="34" stroke="#5b6472" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arrRight)"/>
+          <rect x="115" y="20" width="94" height="28" rx="5" fill="#ffffff" stroke="#5b6472" stroke-width="1.15" stroke-dasharray="4,3"/>
+          <text x="162" y="38" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.4" fill="#4d5562">Hy vọng bán được</text>
+          <line x1="209" y1="34" x2="229" y2="34" stroke="#5b6472" stroke-width="1.1" stroke-dasharray="3,2" marker-end="url(#arrRight)"/>
+          <rect x="232" y="20" width="84" height="28" rx="5" fill="#ffffff" stroke="#5b6472" stroke-width="1.15" stroke-dasharray="4,3"/>
+          <text x="274" y="38" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.4" fill="#4d5562">Thường là không</text>
+
+          <text x="6" y="69" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9.5" fill="#1f314a">cách của Musk</text>
+          <rect x="4" y="76" width="88" height="28" rx="5" fill="#f1f3f6" stroke="#23344d" stroke-width="1.2"/>
+          <text x="48" y="94" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.6" fill="#1c2026">Cho xem mẫu</text>
+          <line x1="92" y1="90" x2="112" y2="90" stroke="#23344d" stroke-width="1.2" marker-end="url(#arrRight)"/>
+          <rect x="115" y="76" width="94" height="28" rx="5" fill="#f1f3f6" stroke="#23344d" stroke-width="1.2"/>
+          <text x="162" y="94" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.6" fill="#1c2026">Nhận tiền cọc</text>
+          <line x1="209" y1="90" x2="229" y2="90" stroke="#23344d" stroke-width="1.2" marker-end="url(#arrRight)"/>
+          <rect x="232" y="76" width="84" height="28" rx="5" fill="#dce3ee" stroke="#23344d" stroke-width="1.5"/>
+          <text x="274" y="94" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="8.6" fill="#18273d">Rồi mới làm</text>
+        </svg>
+        <div class="diagram-caption">Hãy bán trước khi bỏ nhiều tháng ra xây dựng</div>
+      </div>
+
+      <p>Với một dịch vụ AI, bán trước có thể đơn giản chỉ là một bản demo kèm gói chạy thử có phí (paid pilot): “Anh/chị cọc $100 ngay bây giờ, em sẽ thiết lập xong trong tuần này.” Nếu mười doanh nghiệp chịu trả tiền, hãy làm nó. Nếu không ai trả, bạn chỉ mất một tuần, không phải sáu tháng. Ai bạn không phục vụ được thì hoàn tiền lại. Niềm tin đáng giá hơn khoản tiền cọc rất nhiều.</p>
+
+      <div class="rule-box">
+        <div class="rule-label">QUY TẮC</div>
+        <p class="rule-text">Nếu không ai chịu đặt cọc, đừng vội làm. Hãy đổi lại lời chào hàng (offer).</p>
+      </div>
+    </article>
+
+    <!-- SECTION 11 -->
+    <article class="section" id="s11">
+      <div class="section-tag">PHẦN 11</div>
+      <h2>Hành động với tốc độ khẩn trương</h2>
+      <p>Cuốn tiểu sử của Walter Isaacson kể rằng Musk thường xuyên nhắc đi nhắc lại một câu với đội ngũ của mình: “Sự khẩn trương đến mức cuồng nhiệt là nguyên tắc vận hành của chúng ta.”</p>
+      <p>Tốc độ còn quan trọng hơn nữa trong lĩnh vực AI. Ngay lúc này, đa số doanh nghiệp vẫn chưa bắt đầu dùng AI. Cánh cửa cơ hội đó sẽ không mở mãi. Những người hành động trước sẽ gom được khách hàng, lời đánh giá tốt và mạng lưới giới thiệu.</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 320 90" role="img" aria-label="Tốc độ thực thi so với số đông">
+          <text x="4" y="21" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="9.2" fill="#1c2026">Bạn</text>
+          <rect x="64" y="5" width="82" height="24" rx="4" fill="#dce3ee" stroke="#23344d" stroke-width="1.3"/>
+          <text x="105" y="20" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.4" fill="#18273d">demo: ngày 1</text>
+          <rect x="150" y="5" width="86" height="24" rx="4" fill="#dce3ee" stroke="#23344d" stroke-width="1.3"/>
+          <text x="193" y="20" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.4" fill="#18273d">khách: tuần 1</text>
+
+          <text x="4" y="50" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="8.8" fill="#4d5562">Đa số</text>
+          <text x="4" y="62" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="8.8" fill="#4d5562">mọi người</text>
+          <rect x="64" y="42" width="250" height="24" rx="4" fill="#ffffff" stroke="#5b6472" stroke-width="1.15" stroke-dasharray="4,3"/>
+          <text x="189" y="57" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9" fill="#5b6472">tháng thứ ba vẫn đang lập kế hoạch</text>
+
+          <line x1="64" y1="74" x2="314" y2="74" stroke="#9aa3b2" stroke-width="0.9"/>
+          <text x="64" y="86" font-family="Be Vietnam Pro, sans-serif" font-size="7.8" fill="#6b7482">hôm nay</text>
+          <text x="314" y="86" text-anchor="end" font-family="Be Vietnam Pro, sans-serif" font-size="7.8" fill="#6b7482">3 tháng</text>
+        </svg>
+      </div>
+
+      <p>Một nguyên tắc đơn giản: phản hồi mọi khách quan tâm trong vòng một giờ, dựng xong mọi bản demo trong vòng một ngày, và không bao giờ để trôi qua một tuần mà chưa mời ai đó trả tiền.</p>
+      <p>Khẩn trương không có nghĩa là làm việc đến kiệt sức. Nó có nghĩa là cắt bỏ thời gian chờ đợi: không nghỉ quá lâu giữa các bước, không ngồi chau chuốt một bản demo chưa ai xem, không chờ đến khi “thấy sẵn sàng”. Bạn chỉ thấy sẵn sàng sau khi đã bắt đầu, chứ không phải trước đó.</p>
+    </article>
+
+    <!-- SECTION 12 -->
+    <article class="section" id="s12">
+      <div class="section-tag">PHẦN 12</div>
+      <h2>Đi theo thứ khách hàng thực sự dùng</h2>
+      <p>Musk xây dựng X.com với tham vọng trở thành một ngân hàng trực tuyến toàn diện, có tài khoản, đầu tư và bảo hiểm. Nhưng chỉ có một tính năng nhỏ nổi bật lên: chuyển tiền cho bất kỳ ai chỉ bằng địa chỉ email của họ.</p>
+      <p>Sau khi X.com sáp nhập với đối thủ năm 2000, công ty trở thành PayPal và tập trung toàn lực vào thanh toán. Năm 2002, eBay mua lại PayPal với giá $1,5 tỷ. Phần của Musk vào khoảng $180 triệu.</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 320 116" role="img" aria-label="Hành trình X.com xoay trục thành PayPal">
+          <defs>
+            <marker id="arrR7" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+              <path d="M1,1 L6,3.5 L1,6 Z" fill="#23344d"/>
+            </marker>
+          </defs>
+          <rect x="4" y="4" width="132" height="106" rx="6" fill="#ffffff" stroke="#5b6472" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="70" y="20" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="8.4" fill="#1c2026">Kế hoạch X.com</text>
+          <text x="70" y="37" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.2" fill="#8b94a3">ngân hàng trực tuyến</text>
+          <text x="70" y="52" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.2" fill="#8b94a3">môi giới đầu tư</text>
+          <text x="70" y="67" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.2" fill="#8b94a3">bảo hiểm</text>
+          <rect x="11" y="77" width="118" height="25" rx="4" fill="#dce3ee" stroke="#23344d" stroke-width="1.3"/>
+          <text x="70" y="93" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="8.2" fill="#18273d">chuyển tiền qua email</text>
+
+          <line x1="136" y1="89" x2="155" y2="89" stroke="#23344d" stroke-width="1.2" marker-end="url(#arrR7)"/>
+          <rect x="158" y="70" width="76" height="38" rx="5" fill="#f1f3f6" stroke="#23344d" stroke-width="1.2"/>
+          <text x="196" y="86" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.1" fill="#1c2026">Người dùng</text>
+          <text x="196" y="99" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.1" fill="#1c2026">thích cái này</text>
+
+          <line x1="234" y1="89" x2="248" y2="89" stroke="#23344d" stroke-width="1.2" marker-end="url(#arrR7)"/>
+          <rect x="251" y="70" width="65" height="38" rx="5" fill="#dce3ee" stroke="#23344d" stroke-width="1.5"/>
+          <text x="283" y="86" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="9.2" fill="#18273d">PayPal</text>
+          <text x="283" y="99" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="7.8" fill="#23344d">Bán $1,5 tỷ</text>
+        </svg>
+        <div class="diagram-caption">Chính khách hàng đã chỉ cho họ biết cần xây dựng thứ gì</div>
+      </div>
+
+      <p>Kế hoạch của bạn chỉ là suy đoán. Hành vi của khách hàng mới là sự thật. Thứ họ dùng nhiều nhất và sẵn sàng trả tiền mà không cần bạn thúc ép, đó mới là nơi tiền nằm ở đó.</p>
+      <p>Vì thế, hãy tung ra vài thử nghiệm nhỏ và quan sát thật kỹ. Tin nhắn nào được phản hồi nhiều? Khách hay nhắc tới điều gì khi cảm ơn bạn? Hãy bảo AI đọc lại toàn bộ email và ghi chú trao đổi với khách, rồi liệt kê những thứ họ khen nhiều nhất và hỏi mua nhiều nhất. Danh sách đó sẽ cho bạn biết cần bán gì tiếp theo.</p>
+
+      <div class="rule-box">
+        <div class="rule-label">QUY TẮC</div>
+        <p class="rule-text">Tung ra vài thử nghiệm nhỏ. Rồi dồn toàn lực vào thứ khách hàng thực sự yêu thích.</p>
+      </div>
+    </article>
+
+    <!-- SECTION 13 -->
+    <article class="section" id="s13">
+      <div class="section-tag">PHẦN 13</div>
+      <h2>Tái đầu tư, đừng vội rút tiền tiêu</h2>
+      <p>Musk không tiêu xài khoản tiền lớn đầu tiên của mình. Ông dồn hơn $10 triệu trong số $22 triệu bán Zip2 vào X.com. Sau thương vụ PayPal, ông lại đổ phần lớn tài sản vào SpaceX, Tesla và SolarCity.</p>
+      <p>Bạn không cần phải đặt cược lớn đến mức đó. Nhưng thói quen thì giống hệt nhau: đưa lợi nhuận ban đầu quay trở lại những thứ giúp doanh nghiệp tăng trưởng.</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 320 144" role="img" aria-label="Bánh đà tái đầu tư lợi nhuận">
+          <defs>
+            <marker id="arrFly" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+              <path d="M1,1 L6,3.5 L1,6 Z" fill="#23344d"/>
+            </marker>
+          </defs>
+          <path d="M 218 20 Q 266 20 266 53" fill="none" stroke="#23344d" stroke-width="1.2" marker-end="url(#arrFly)"/>
+          <path d="M 266 89 Q 266 122 224 122" fill="none" stroke="#23344d" stroke-width="1.2" marker-end="url(#arrFly)"/>
+          <path d="M 96 122 Q 52 122 52 91" fill="none" stroke="#23344d" stroke-width="1.2" marker-end="url(#arrFly)"/>
+          <path d="M 52 54 Q 52 20 100 20" fill="none" stroke="#23344d" stroke-width="1.2" marker-end="url(#arrFly)"/>
+
+          <rect x="104" y="6" width="112" height="28" rx="5" fill="#f1f3f6" stroke="#23344d" stroke-width="1.2"/>
+          <text x="160" y="24" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.8" fill="#1c2026">Kiếm lợi nhuận</text>
+
+          <rect x="222" y="57" width="92" height="28" rx="5" fill="#f1f3f6" stroke="#23344d" stroke-width="1.2"/>
+          <text x="268" y="75" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.8" fill="#1c2026">Tái đầu tư</text>
+
+          <rect x="92" y="108" width="136" height="28" rx="5" fill="#dce3ee" stroke="#23344d" stroke-width="1.5"/>
+          <text x="160" y="126" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="8.8" fill="#18273d">Phục vụ nhiều khách hơn</text>
+
+          <rect x="6" y="57" width="96" height="28" rx="5" fill="#f1f3f6" stroke="#23344d" stroke-width="1.2"/>
+          <text x="54" y="75" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.8" fill="#1c2026">Kiếm nhiều hơn</text>
+
+          <text x="160" y="74" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9.8" fill="#4f5e73">bánh đà tăng trưởng</text>
+        </svg>
+        <div class="diagram-caption">Lợi nhuận quay lại vòng lặp sẽ sinh lời lớn hơn</div>
+      </div>
+
+      <p>Những chỗ đáng để tái đầu tư: công cụ AI tốt hơn, một người phụ việc bán thời gian, và bất cứ thứ gì mang lại thêm khách hàng mà bạn phục vụ tốt được. Tuy nhiên, vẫn phải trích một phần lợi nhuận để tiết kiệm dự phòng. Những cú đánh “tất tay” (all-in) của Musk từng suýt khiến ông mất trắng mọi thứ, như phần tiếp theo sẽ cho thấy.</p>
+    </article>
+
+    <!-- SECTION 14 -->
+    <article class="section" id="s14">
+      <div class="section-tag">PHẦN 14</div>
+      <h2>Năm ông suýt mất trắng mọi thứ</h2>
+      <p>Phong cách chơi tất tay của Musk từng suýt hủy hoại ông. Sau này ông gọi năm 2008 là “năm tồi tệ nhất đời tôi”. Ba lần phóng tên lửa đầu tiên đều thất bại. Tesla đốt tiền cực nhanh. Ông phải vay tiền bạn bè để trả tiền thuê nhà.</p>
+      <p>Rồi chỉ trong vài tháng, cục diện đảo chiều:</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 320 198" role="img" aria-label="Diễn biến năm 2008 của Elon Musk">
+          <line x1="18" y1="24" x2="18" y2="174" stroke="#23344d" stroke-width="1.5"/>
+
+          <circle cx="18" cy="24" r="5.5" fill="#ffffff" stroke="#23344d" stroke-width="1.6"/>
+          <rect x="34" y="4" width="280" height="40" rx="5" fill="#ffffff" stroke="#5b6472" stroke-width="1.15" stroke-dasharray="4,3"/>
+          <text x="46" y="21" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="9" fill="#1c2026">Tháng 8/2008</text>
+          <text x="46" y="35" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9.2" fill="#5b6472">lần phóng tên lửa thứ ba thất bại</text>
+
+          <circle cx="18" cy="74" r="5.5" fill="#ffffff" stroke="#23344d" stroke-width="1.6"/>
+          <rect x="34" y="54" width="280" height="40" rx="5" fill="#f6f7f9" stroke="#4e5968" stroke-width="1.15"/>
+          <text x="46" y="71" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="9" fill="#1c2026">Tháng 9/2008</text>
+          <text x="46" y="85" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9.2" fill="#4d5562">lần phóng thứ tư bay vào quỹ đạo</text>
+
+          <circle cx="18" cy="124" r="5.5" fill="#ffffff" stroke="#23344d" stroke-width="1.6"/>
+          <rect x="34" y="104" width="280" height="40" rx="5" fill="#f6f7f9" stroke="#4e5968" stroke-width="1.15"/>
+          <text x="46" y="121" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="9" fill="#1c2026">Ngày 23 tháng 12</text>
+          <text x="46" y="135" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9.2" fill="#4d5562">NASA trao hợp đồng $1,6 tỷ</text>
+
+          <circle cx="18" cy="174" r="6.5" fill="#23344d"/>
+          <rect x="34" y="154" width="280" height="40" rx="5" fill="#dce3ee" stroke="#23344d" stroke-width="1.5"/>
+          <text x="46" y="171" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="9" fill="#18273d">Ngày 24 tháng 12</text>
+          <text x="46" y="185" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="9.2" fill="#23344d">vòng gọi vốn Tesla chốt ở giờ chót</text>
+        </svg>
+        <div class="diagram-caption">2008: từ bờ vực phá sản đến bước ngoặt sống còn</div>
+      </div>
+
+      <p>Ông kể lại sau đó rằng thương vụ của Tesla chốt lúc 6 giờ chiều đêm Giáng sinh, vào giờ cuối cùng của ngày cuối cùng còn có thể cứu vãn.</p>
+      <p>Bài học đa số mọi người rút ra là “đừng bao giờ bỏ cuộc”. Điều đó đúng. Nhưng sự kiên trì không phải thứ duy nhất cứu ông. Thời vận, bản hợp đồng của NASA và những nhà đầu tư chịu đặt cược thêm lần nữa cũng góp phần. Đó chính là bài học thứ hai, ở phần tiếp theo.</p>
+    </article>
+
+    <!-- SECTION 15 -->
+    <article class="section" id="s15">
+      <div class="section-tag">PHẦN 15</div>
+      <h2>Đừng bắt chước phần liều lĩnh</h2>
+      <p>Musk vượt qua năm 2008, nhưng chỉ vừa đủ sát nút, và có cả may mắn đứng về phía ông. Bạn không cần phải đánh cược tất cả để kiếm triệu đô đầu tiên với AI. Đây là các nguyên tắc đơn giản để giữ an toàn:</p>
+
+      <ol class="ed-list">
+        <li><span class="num">1</span><span class="item-body"><strong>Giữ nguồn thu nhập hiện tại</strong> cho đến khi mảng kinh doanh AI gánh được toàn bộ hóa đơn sinh hoạt của bạn trong ba tháng liên tiếp.</span></li>
+        <li><span class="num">2</span><span class="item-body"><strong>Tuyệt đối không vay nợ</strong> để bắt đầu. Công cụ AI tốn rất ít chi phí.</span></li>
+        <li><span class="num">3</span><span class="item-body"><strong>Giữ quỹ dự phòng 3 đến 6 tháng</strong> chi phí sinh hoạt trước khi chuyển sang làm toàn thời gian.</span></li>
+        <li><span class="num">4</span><span class="item-body"><strong>Thử nghiệm chi phí thấp trước.</strong> Một bản demo và 50 tin nhắn gần như chẳng tốn đồng nào.</span></li>
+        <li><span class="num">5</span><span class="item-body"><strong>Chuẩn bị tâm thế cho đường dài.</strong> Hầu hết mọi người cần nhiều năm, không phải vài tháng, để chạm mốc một triệu đô.</span></li>
+      </ol>
+
+      <p>Những nguyên tắc này không giúp bạn giàu nhanh hơn. Chúng đảm bảo rằng một tháng làm ăn kém sẽ không chấm dứt cả hành trình, để bạn có đủ số lần thử nhằm tìm ra công thức hiệu quả. Lợi thế thực sự của Musk là ông trụ lại được qua nhiều thập kỷ. Bạn chỉ có thể đi tiếp nếu sống sót qua được những sai lầm ban đầu.</p>
+
+      <div class="rule-box">
+        <div class="rule-label">QUY TẮC</div>
+        <p class="rule-text">Chỉ đánh cược thời gian và công sức, đừng đánh cược số tiền bạn không thể để mất.</p>
+      </div>
+    </article>
+
+    <!-- SECTION 16 -->
+    <article class="section" id="s16">
+      <div class="section-tag">PHẦN 16</div>
+      <h2>Các cột mốc tới $1 triệu</h2>
+      <p>Toàn bộ lộ trình gói gọn trong một bảng, đi theo hướng dịch vụ thu phí hàng tháng. Hãy coi các con số này là mục tiêu phấn đấu, không phải lời cam kết:</p>
+
+      <div class="table-wrap">
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th>Cột mốc</th>
+              <th>Thứ bạn đang có</th>
+              <th>Bước tiếp theo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-strong">$1.000</td>
+              <td>một offer, khách hàng đầu tiên</td>
+              <td>ghi chép lại từng bước làm</td>
+            </tr>
+            <tr>
+              <td class="col-strong">$5.000/tháng</td>
+              <td>5 đến 10 khách hàng</td>
+              <td>biến các bước thành checklist có AI</td>
+            </tr>
+            <tr>
+              <td class="col-strong">$20.000/tháng</td>
+              <td>một hệ thống tự vận hành</td>
+              <td>tăng giá, đẩy mạnh giới thiệu khách</td>
+            </tr>
+            <tr>
+              <td class="col-strong">$50.000/tháng</td>
+              <td>đội nhỏ gồm người và AI agents</td>
+              <td>thêm một gói sản phẩm đóng sẵn</td>
+            </tr>
+            <tr>
+              <td class="col-strong">$84.000/tháng</td>
+              <td>khoảng $1 triệu mỗi năm</td>
+              <td>xây dựng thứ khách hỏi mua nhiều nhất</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Hãy để ý rằng các bước nhảy doanh thu ngày càng lớn, nhưng khối lượng công việc không tăng với tốc độ tương ứng. Đó là sức mạnh của hệ thống và các tác nhân AI (AI agents). Mỗi khách hàng mới sẽ tiêu tốn của bạn ít thời gian hơn khách hàng trước đó.</p>
+      <p>Mất bao lâu để đạt được? Điều đó phụ thuộc vào mức giá, thị trường và quỹ thời gian của bạn. Với phần lớn mọi người, hành trình leo từ $1.000 lên $84.000/tháng kéo dài nhiều năm. Một số người đi nhanh hơn nhờ nâng giá, số khác nhờ bán thêm sản phẩm đóng gói. Con đường cụ thể không quan trọng bằng việc không dừng lại. Hãy đối chiếu tiến độ của bạn với bảng này mỗi tháng.</p>
+    </article>
+
+    <!-- SECTION 17 -->
+    <article class="section" id="s17">
+      <div class="section-tag">PHẦN 17</div>
+      <h2>Dán câu lệnh này vào Grok</h2>
+      <p>Hãy để AI dựng phiên bản kế hoạch dành riêng cho bạn. Sao chép mẫu câu lệnh (prompt) dưới đây vào Grok, hoặc bất kỳ AI nào bạn đang dùng, rồi điền thông tin vào các dấu ngoặc vuông:</p>
+
+      <div class="prompt-box">
+        <div class="prompt-header">
+          <div class="prompt-label">Mẫu câu lệnh (Copy-Paste Prompt)</div>
+          <span class="copy-wrap">
+            <button type="button" class="copy-btn" command="--copy" commandfor="grok-prompt">Sao chép</button>
+            <span class="copy-tip" role="status"></span>
+          </span>
+        </div>
+        <p class="prompt-text" id="grok-prompt">Hãy dùng tư duy nguyên lý gốc (first principles thinking) để giúp tôi kiếm $1 triệu đầu tiên bằng AI. Kỹ năng của tôi là [kỹ năng]. Ngành tôi am hiểu nhất là [ngành nghề]. Tôi có thể dành [số giờ] mỗi tuần và [$] mỗi tháng. Hãy tách mục tiêu $1 triệu thành phép nhân giữa đơn giá và số lượng khách hàng sao cho phù hợp với tôi. Gợi ý một dịch vụ AI tôi có thể bán ngay tháng này, mức giá và kết quả chính xác nó mang lại. Lập cho tôi kế hoạch kiếm $1.000 đầu tiên, rồi lên $10.000/tháng. Cho tôi biết việc nào cần tự động hóa trước và việc nào tôi bắt buộc phải tự làm. Hãy thẳng thắn chỉ ra phần nào sẽ khó và những rủi ro có thể xảy ra.</p>
+      </div>
+
+      <p>Hãy coi câu trả lời nhận được là bản nháp đầu tiên. Tự kiểm tra lại từng con số, và hỏi ngược lại AI xem phần nào chỉ đang là suy đoán.</p>
+      <p>Sau đó đi thêm một bước nữa. Hỏi nó: “Một người chỉ có công cụ AI và 10 giờ mỗi tuần nên làm gì trước tiên?” và “Bước nào trong số này tôi có thể bắt đầu ngay hôm nay?”. Câu trả lời tốt nhất là kế hoạch mà bạn thực sự chịu làm, chứ không phải kế hoạch nghe oách nhất.</p>
+
+      <div class="rule-box">
+        <div class="rule-label">QUY TẮC</div>
+        <p class="rule-text">Một kế hoạch bạn thực sự làm luôn thắng một kế hoạch hoàn hảo chỉ nằm trên giấy.</p>
+      </div>
+    </article>
+
+    <!-- SECTION 18 -->
+    <article class="section" id="s18">
+      <div class="section-tag">PHẦN 18</div>
+      <h2>7 ngày đầu tiên của bạn</h2>
+
+      <div class="table-wrap">
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th style="width: 68px;">Ngày</th>
+              <th>Việc cần làm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-strong">Ngày 1</td>
+              <td>Viết kịch bản tệ nhất ra bằng con số. Chọn con đường tới $1 triệu của bạn.</td>
+            </tr>
+            <tr>
+              <td class="col-strong">Ngày 2</td>
+              <td>Chạy câu lệnh mẫu với AI. Chốt đúng một offer và một mức giá.</td>
+            </tr>
+            <tr>
+              <td class="col-strong">Ngày 3</td>
+              <td>Dựng một bản demo thể hiện kết quả bằng công cụ AI.</td>
+            </tr>
+            <tr>
+              <td class="col-strong">Ngày 4</td>
+              <td>Lập danh sách 50 doanh nghiệp đang cần kết quả đó.</td>
+            </tr>
+            <tr>
+              <td class="col-strong">Ngày 5</td>
+              <td>Nhắn cho 25 doanh nghiệp kèm bản demo và mức giá rõ ràng.</td>
+            </tr>
+            <tr>
+              <td class="col-strong">Ngày 6</td>
+              <td>Nhắn bám sát (follow up). Gửi thêm cho 25 nơi còn lại. Chào gói chạy thử có phí.</td>
+            </tr>
+            <tr>
+              <td class="col-strong">Ngày 7</td>
+              <td>Bàn giao cho khách hàng đầu tiên. Xin lời giới thiệu khách mới.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Bảy ngày sẽ không giúp bạn kiếm được một triệu đô. Nhưng chúng sẽ cho bạn thấy lời chào hàng của mình có hiệu quả hay không, và mọi triệu đô đều bắt đầu từ đó.</p>
+      <p>Sang ngày thứ tám, hãy nhìn lại điều gì đã diễn ra. Ai đã trả lời? Ai đã trả tiền? Họ từ chối vì lý do gì? Sửa đúng một yếu tố rồi chạy lại chu kỳ bảy ngày đó. Tên lửa của Musk phóng hỏng ba lần trước khi một quả bay vào quỹ đạo. Tuần đầu tiên của bạn cũng có thể không ra kết quả. Vòng thứ hai hoặc thứ ba mới là lúc đa số mọi người tìm thấy offer trúng đích.</p>
+
+      <div class="rule-box">
+        <div class="rule-label">QUY TẮC</div>
+        <p class="rule-text">Chạy lại chu kỳ bảy ngày cho đến khi có người trả tiền. Rồi chạy tiếp để tìm khách hàng tiếp theo.</p>
+      </div>
+    </article>
+
+    <!-- SECTION 19 -->
+    <article class="section" id="s19">
+      <div class="section-tag">PHẦN 19</div>
+      <h2>Điều cuối cùng</h2>
+      <p>Triệu đô đầu tiên của Musk không đến từ một ý tưởng vĩ đại duy nhất. Nó đến từ trò chơi $500, phép thử sống $1/ngày, bữa tiệc vé $5 và một công ty chạy trên đúng một chiếc máy tính. Mỗi bước đều nhỏ bé. Mỗi bước đều chứng minh một điều gì đó.</p>
+      <p>Bạn đang có công cụ tốt hơn ông ấy ngày xưa rất nhiều. Một chiếc laptop cùng vài gói AI giờ có thể làm phần việc của cả một đội nhỏ. Thứ chưa từng thay đổi chính là phần khó nhất: chọn một nhóm khách hàng, mở lời mời họ trả tiền, và ngày mai lại làm tiếp.</p>
+      <p>Vậy nên hãy bắt đầu nhỏ như cách ông đã làm. Diệt nỗi sợ bằng những con số. Tách triệu đô thành đơn giá và số lượng khách. Thu tiền sớm, đi theo thứ khách hàng thực sự dùng, tái đầu tư lợi nhuận và hành động thật nhanh. Rồi leo từng nấc thang một. Bài toán từ năm 1995 đến nay chưa hề thay đổi. Chỉ có công cụ là đã thay đổi.</p>
+
+      <div class="rule-box">
+        <div class="rule-label">QUY TẮC</div>
+        <p class="rule-text">Một triệu đô là đơn giá nhân với số lượng người mua. Hãy chọn mức giá hôm nay, rồi đi tìm người mua.</p>
+      </div>
+
+      <div class="sources-box">
+        Nguồn tham khảo: StartTalk Radio (2015); Ashlee Vance, Elon Musk (2015); Walter Isaacson, Elon Musk (2023); Bài phát biểu tốt nghiệp USC (2014); Musk trên X (2019, 2021); Sự kiện công bố Tesla Model 3 (2016); 60 Minutes (2014); Lịch sử X.com và PayPal. Các con số ví dụ chỉ mang tính minh họa, không phải cam kết thu nhập.
+      </div>
+    </article>
+
+    <footer class="doc-footer">
+      <span>Nguồn gốc: @0xCodard · Bản dịch tiếng Việt</span>
+      <a href="./Elon-Musk-Kiem-Trieu-Do-Dau-Tien-VI.pdf" target="_blank" rel="noopener">Mở file PDF 10 trang ↗</a>
+    </footer>
+  </main>
+
+  <script>
+    // Close TOC menu after tapping a section link
+    const toc = document.getElementById('toc-menu');
+    toc?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => { toc.open = false; });
+    });
+    document.addEventListener('click', (e) => {
+      if (toc?.open && !toc.contains(e.target)) toc.open = false;
+    });
+
+    // Scroll progress fallback for browsers without animation-timeline: scroll()
+    if (!CSS.supports('animation-timeline', 'scroll()') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const bar = document.getElementById('reading-progress');
+      const update = () => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+        bar.style.transform = `scaleX(${pct})`;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    }
+
+    // Accessible Copy Button (Invoker Commands + Async Clipboard + fallbacks)
+    const timers = new WeakMap();
+    let lastMsg = '';
+
+    function legacyCopy(text) {
+      const prev = document.activeElement;
+      const field = Object.assign(document.createElement('textarea'), { value: text });
+      field.setAttribute('readonly', '');
+      field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+      document.body.append(field);
+      field.select();
+      try { return document.execCommand('copy'); }
+      finally {
+        field.remove();
+        prev?.focus({ preventScroll: true });
+      }
+    }
+
+    function report(button, ok) {
+      const tip = button.nextElementSibling;
+      clearTimeout(timers.get(button));
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      let msg = ok ? 'Đã sao chép' : 'Không sao chép được';
+      if (msg === lastMsg) msg += '\u00A0';
+      lastMsg = msg;
+      tip.textContent = '';
+      void button.offsetWidth;
+      button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+      requestAnimationFrame(() => (tip.textContent = msg));
+      timers.set(button, setTimeout(() => {
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        tip.textContent = '';
+      }, 2200));
+    }
+
+    async function copyTarget(button, target) {
+      const text = target.innerText.trim();
+      if (!text) return;
+      try {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          if (!legacyCopy(text)) throw new Error('Copy failed');
+        }
+        report(button, true);
+      } catch {
+        report(button, false);
+      }
+    }
+
+    if ('CommandEvent' in window) {
+      document.addEventListener('command', (event) => {
+        if (event.command === '--copy') copyTarget(event.source, event.target);
+      }, true);
+    } else {
+      document.addEventListener('click', (event) => {
+        if (event.defaultPrevented) return;
+        const button = event.target.closest('button[command="--copy"]');
+        if (!button) return;
+        const target = document.getElementById(button.getAttribute('commandfor'));
+        if (target) copyTarget(button, target);
+      });
+    }
+  </script>
+</body>
+</html>
